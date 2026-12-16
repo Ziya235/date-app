@@ -1,9 +1,19 @@
 import { useMemo } from 'react';
 import { Heart } from '../components/Cat.jsx';
 import { ACTIVITIES, FROM, TO, fmtTime } from '../config.js';
+import { googleCalendarUrl, icsDataUrl } from '../calendar.js';
+
+// A teasing line based on how many times she went for the "No" button
+function noReaction(n) {
+  if (n === 0) return { stamp: 'STRAIGHT TO YES', line: `Not a single "No". I knew it 😌` };
+  if (n <= 2) return { stamp: `${n}× ALMOST NO`, line: `You almost said "No"… almost 😏` };
+  if (n <= 6) return { stamp: `${n}× TRIED "NO"`, line: `${n} tries at "No", and the ticket is still yours 😏` };
+  return { stamp: `${n}× TRIED "NO"`, line: `${n} attempts at "No"?! Stubborn. Still a date though 😼` };
+}
 
 export default function Ticket({ answer, status, onRetry }) {
-  const { date, time, activities, ticketNo } = answer;
+  const { date, time, activities, ticketNo, noCount } = answer;
+  const reaction = noReaction(noCount);
 
   const bars = useMemo(() => {
     let seed = Number(ticketNo);
@@ -14,6 +24,12 @@ export default function Ticket({ answer, status, onRetry }) {
   }, [ticketNo]);
 
   const plan = ACTIVITIES.filter(a => activities.includes(a.id));
+
+  const event = {
+    title: `Date with ${FROM} 💕`,
+    details: `Plan: ${plan.map(a => `${a.ico} ${a.label}`).join(', ')}\nTicket No. ${ticketNo}`,
+    date, time, uid: ticketNo,
+  };
 
   return (
     <>
@@ -39,6 +55,7 @@ export default function Ticket({ answer, status, onRetry }) {
               <div className="chips">{plan.map(a => <span key={a.id}>{a.ico} {a.label}</span>)}</div>
             </div>
             <div className="fine">VALID FOR ONE EVENING · NON-REFUNDABLE · LATENESS FORGIVEN</div>
+            <div className="t-stamp">{reaction.stamp}</div>
             <div className="perf" />
             <div className="t-bottom">
               <div style={{ flex: 1 }}>
@@ -56,6 +73,11 @@ export default function Ticket({ answer, status, onRetry }) {
       <div className="final">
         <div className="big">{TO}, it's official, we have a date!</div>
         <div className="hand" style={{ marginTop: 6 }}>Your ticket's right here, I've got the rest</div>
+        <div className="no-reaction">{reaction.line}</div>
+        <div className="cal-links">
+          <a className="btn-ghost" href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">📅 Google Calendar</a>
+          <a className="btn-ghost" href={icsDataUrl(event)} download={`date-${ticketNo}.ics`}>🍎 Apple / Outlook</a>
+        </div>
         <div className={`send-status ${status}`}>
           {status === 'sending' && <>Sending your answer to {FROM}…</>}
           {status === 'sent' && <>💌 {FROM} got your answer!</>}
