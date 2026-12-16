@@ -1,0 +1,36 @@
+# Render Blueprint: Dashboard → New → Blueprint → pick this repo.
+# Render will ask you for every value marked `sync: false`.
+services:
+  # ---------- Backend (Node.js API) ----------
+  - type: web
+    name: date-app-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL        # Neon connection string
+        sync: false
+      - key: ADMIN_PASSWORD      # password for /admin
+        sync: false
+      - key: CLIENT_ORIGIN       # frontend URL, e.g. https://date-app.onrender.com
+        sync: false
+
+  # ---------- Frontend (React static site) ----------
+  - type: web
+    name: date-app
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite            # so /admin and ?to=... links load the React app
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL        # backend URL, e.g. https://date-app-api.onrender.com
+        sync: false
