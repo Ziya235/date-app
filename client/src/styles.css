@@ -216,12 +216,10 @@ button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
 .send-status.sent{color:var(--rose-dark)}
 .retry{font-size:14px;padding:8px 16px}
 
-/* ---------- "No" reaction + add to calendar ---------- */
+/* ---------- "No" reaction ---------- */
 .t-stamp{
   display:table;margin:10px auto 0;padding:3px 10px;border:2px solid var(--rose);border-radius:6px;
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--rose);
   transform:rotate(-4deg);opacity:.85;
 }
 .no-reaction{margin-top:10px;font-weight:700;font-size:15px;color:rgba(80,10,35,.75)}
-.cal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
-.cal-links .btn-ghost{font-size:14px;padding:9px 16px;text-decoration:none}
