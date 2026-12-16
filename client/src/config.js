@@ -1,7 +1,7 @@
-// Names come from the link:  https://your-site/?to=Mia&from=Alex
+// Names come from the link:  https://your-site/?to=Nərmin&from=Ziya
 const params = new URLSearchParams(window.location.search);
-export const TO = (params.get('to') || 'Mia').trim().slice(0, 60);
-export const FROM = (params.get('from') || 'Alex').trim().slice(0, 60);
+export const TO = (params.get('to') || 'Nərmin').trim().slice(0, 60);
+export const FROM = (params.get('from') || 'Ziya').trim().slice(0, 60);
 
 export const NO_TEXTS = [
   'Really?', 'Are you sure?', 'Think again 🥺', 'Pretty please?', 'Nope 😌',

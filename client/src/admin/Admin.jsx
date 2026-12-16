@@ -36,7 +36,7 @@ function InviteLink() {
   const [to, setTo] = useState('');
   const [from, setFrom] = useState('');
   const [copied, setCopied] = useState(false);
-  const link = `${window.location.origin}/?${new URLSearchParams({ to: to || 'Mia', from: from || 'Alex' })}`;
+  const link = `${window.location.origin}/?${new URLSearchParams({ to: to || 'Nərmin', from: from || 'Ziya' })}`;
   const copy = async () => {
     await navigator.clipboard.writeText(link);
     setCopied(true);
